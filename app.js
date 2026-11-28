@@ -35,9 +35,71 @@ tabs.forEach(tab => {
   tab.addEventListener("click", () => openSection(tab.dataset.tab));
 });
 
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => openSection(button.dataset.go));
+
+const modal = document.querySelector("#tournament-modal");
+const closeModal = document.querySelector("#close-modal");
+const applyButton = document.querySelector("#apply-button");
+
+const tournamentDetails = {
+  "Весенний рубеж": {
+    date: "12 ДЕКАБРЯ 2026 · ДЕМО",
+    location: "Москва · место проведения уточняется",
+    description: "Демонстрационный турнир. Дата, площадка, регламент и условия участия требуют подтверждения организатором."
+  },
+  "Кубок точности": {
+    date: "23 ЯНВАРЯ 2027 · ДЕМО",
+    location: "Санкт-Петербург · место проведения уточняется",
+    description: "Демонстрационный турнир. Формат соревнований, взнос и сроки регистрации пока не определены."
+  }
+};
+
+function openTournament(title) {
+  const details = tournamentDetails[title];
+
+  if (!details) {
+    showToast("Подробности этого турнира пока не добавлены.");
+    return;
+  }
+
+  document.querySelector("#modal-title").textContent = title;
+  document.querySelector("#modal-date").textContent = details.date;
+  document.querySelector("#modal-location").textContent = details.location;
+  document.querySelector("#modal-description").textContent = details.description;
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  closeModal.focus();
+}
+
+function hideTournament() {
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".tournament-card .text-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".tournament-card");
+    const title = card.querySelector("h3").textContent.trim();
+    openTournament(title);
+  });
 });
+
+closeModal.addEventListener("click", hideTournament);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) hideTournament();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+    hideTournament();
+  }
+});
+
+applyButton.addEventListener("click", () => {
+  showToast("Регистрация пока не подключена. Заявка не отправлена.");
+});
+
 
 document.querySelectorAll("[data-demo]").forEach(button => {
   button.addEventListener("click", () => showToast(button.dataset.demo));
