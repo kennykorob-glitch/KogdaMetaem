@@ -106,10 +106,10 @@ applyButton.addEventListener("click", () => {
   document.querySelector("#athlete-name").focus();
 });
 
+
 applicationForm.addEventListener("submit", event => {
   event.preventDefault();
-
-  if (!applicationForm.reportValidity()) return;
+  event.stopPropagation();
 
   const athleteName = document.querySelector("#athlete-name").value.trim();
   const athleteClub = document.querySelector("#athlete-club").value.trim();
@@ -120,8 +120,7 @@ applicationForm.addEventListener("submit", event => {
     return;
   }
 
-  showToast("Демонстрационная проверка пройдена. Заявка НЕ отправлена и НЕ сохранена.");
-  applicationForm.reset();
+  showToast("Проверка пройдена! Заявка не отправлена и не сохранена.");
 });
 
 
