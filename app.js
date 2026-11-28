@@ -96,9 +96,34 @@ document.addEventListener("keydown", event => {
   }
 });
 
+
+const applicationForm = document.querySelector("#application-form");
+
 applyButton.addEventListener("click", () => {
-  showToast("Регистрация пока не подключена. Заявка не отправлена.");
+  applicationForm.reset();
+  applicationForm.classList.remove("hidden");
+  applicationForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#athlete-name").focus();
 });
+
+applicationForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!applicationForm.reportValidity()) return;
+
+  const athleteName = document.querySelector("#athlete-name").value.trim();
+  const athleteClub = document.querySelector("#athlete-club").value.trim();
+  const discipline = document.querySelector("#athlete-discipline").value;
+
+  if (!athleteName || !athleteClub || !discipline) {
+    showToast("Заполни все поля формы.");
+    return;
+  }
+
+  showToast("Демонстрационная проверка пройдена. Заявка НЕ отправлена и НЕ сохранена.");
+  applicationForm.reset();
+});
+
 
 
 document.querySelectorAll("[data-demo]").forEach(button => {
