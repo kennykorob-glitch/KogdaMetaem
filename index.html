@@ -143,7 +143,31 @@
     </p>
 
     <button class="primary-button full-button" id="apply-button">Подать заявку</button>
-    <p class="modal-footnote">Заявка не отправляется. Это предварительная версия интерфейса.</p>
+   
+<form id="application-form" class="application-form">
+  <h3>Заявка спортсмена</h3>
+  <p class="notice">Заполни данные для демонстрации регистрации.</p>
+
+  <label class="form-label" for="athlete-name">Имя и фамилия</label>
+  <input id="athlete-name" name="athleteName" type="text"
+         placeholder="Например, Иван Иванов" required maxlength="100">
+
+  <label class="form-label" for="athlete-club">Клуб или город</label>
+  <input id="athlete-club" name="athleteClub" type="text"
+         placeholder="Название клуба или город" required maxlength="100">
+
+  <label class="form-label" for="athlete-discipline">Дисциплина</label>
+  <select id="athlete-discipline" name="discipline" required>
+    <option value="">Выбери дисциплину</option>
+    <option value="Точность">Точность</option>
+    <option value="Скорость">Скорость</option>
+    <option value="Многоборье">Многоборье</option>
+  </select>
+
+  <button class="primary-button full-button" type="submit">Проверить заявку</button>
+  <p class="modal-footnote">Демонстрация: данные не отправляются и не сохраняются.</p>
+</form>
+
   </div>
 </div>
   <script src="app.js"></script>
