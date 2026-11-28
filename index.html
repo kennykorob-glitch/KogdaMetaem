@@ -1,0 +1,112 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>КогдаМетаем — турниры по метанию ножа</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="КогдаМетаем — главная">
+      <span class="brand-mark">КМ</span>
+      <span>Когда<span class="accent">Метаем</span></span>
+    </a>
+    <span class="demo-label">ПЕРВАЯ ВЕРСИЯ</span>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <p class="eyebrow">СПОРТИВНЫЕ ТУРНИРЫ · РЕЙТИНГ · РЕЗУЛЬТАТЫ</p>
+      <h1>Точный бросок.<br><span>Честный результат.</span></h1>
+      <p class="hero-text">
+        Турниры по метанию ножа в одном месте.
+        Следи за соревнованиями, результатами и рейтингом спортсменов.
+      </p>
+      <button class="primary-button" data-go="tournaments">Найти турнир ↗</button>
+      <div class="hero-stats">
+        <div><strong>01</strong><span>Расписание</span></div>
+        <div><strong>02</strong><span>Рейтинг</span></div>
+        <div><strong>03</strong><span>Результаты</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы приложения">
+      <button class="tab active" data-tab="tournaments">Турниры</button>
+      <button class="tab" data-tab="rating">Рейтинг</button>
+      <button class="tab" data-tab="athlete">Спортсмену</button>
+      <button class="tab" data-tab="organizer">Организатору</button>
+    </nav>
+
+    <section class="page-section" id="tournaments">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">КАЛЕНДАРЬ</p>
+          <h2>Ближайшие турниры</h2>
+        </div>
+        <span class="count-pill">ДЕМО</span>
+      </div>
+      <p class="notice">Примеры для демонстрации интерфейса. Это не реальные соревнования.</p>
+      <div class="tournament-list">
+        <article class="tournament-card">
+          <div class="card-top"><span class="status">Открыт набор · пример</span><span class="event-number">01</span></div>
+          <p class="event-date">15 МАЯ · ДЕМО-ДАТА</p>
+          <h3>Весенний рубеж</h3>
+          <p class="muted">Москва · Спортивный зал</p>
+          <div class="card-bottom"><span>Взнос: уточняется</span><button class="text-button" data-demo="Подача заявки пока не подключена.">Подробнее ↗</button></div>
+        </article>
+        <article class="tournament-card">
+          <div class="card-top"><span class="status status-muted">Планируется · пример</span><span class="event-number">02</span></div>
+          <p class="event-date">30 МАЯ · ДЕМО-ДАТА</p>
+          <h3>Кубок точности</h3>
+          <p class="muted">Санкт-Петербург · Площадка уточняется</p>
+          <div class="card-bottom"><span>Условия уточняются</span><button class="text-button" data-demo="Карточка демонстрационная. Реальные условия турнира ещё не добавлены.">Подробнее ↗</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="rating">
+      <div class="section-heading"><div><p class="eyebrow">ЛИЧНЫЙ ЗАЧЁТ</p><h2>Рейтинг спортсменов</h2></div><span class="count-pill">ДЕМО</span></div>
+      <p class="notice">Имена и баллы ниже вымышлены — рейтинг не подключён к базе данных.</p>
+      <div class="rating-list">
+        <div class="rating-row"><span class="place">01</span><span class="avatar">А</span><span class="person"><strong>Алексей</strong><small>Демо-спортсмен</small></span><strong>980 <small>очков</small></strong></div>
+        <div class="rating-row"><span class="place">02</span><span class="avatar">М</span><span class="person"><strong>Мария</strong><small>Демо-спортсмен</small></span><strong>940 <small>очков</small></strong></div>
+        <div class="rating-row"><span class="place">03</span><span class="avatar">И</span><span class="person"><strong>Иван</strong><small>Демо-спортсмен</small></span><strong>875 <small>очков</small></strong></div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="athlete">
+      <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
+      <h2>Спортсмену</h2>
+      <div class="info-panel">
+        <span class="panel-icon">↗</span>
+        <h3>Твои соревнования — под рукой</h3>
+        <p>В будущей версии здесь будут заявки, история выступлений, личные результаты и позиция в рейтинге.</p>
+        <button class="primary-button" data-demo="Личный кабинет появится после подключения авторизации и базы данных.">Войти в кабинет</button>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="organizer">
+      <p class="eyebrow">УПРАВЛЕНИЕ СОРЕВНОВАНИЯМИ</p>
+      <h2>Организатору</h2>
+      <div class="info-panel">
+        <span class="panel-icon">✳</span>
+        <h3>Создавай турниры</h3>
+        <p>В следующей версии организаторы смогут публиковать соревнования, рассматривать заявки, вести сетку и вносить результаты.</p>
+        <button class="primary-button" data-demo="Панель организатора пока демонстрационная. Создание турниров ещё не подключено.">Стать организатором</button>
+      </div>
+    </section>
+
+    <footer>
+      <span class="brand-mark small">КМ</span>
+      <span>КогдаМетаем</span>
+      <span class="footer-note">Демонстрационная версия · 2026</span>
+    </footer>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
