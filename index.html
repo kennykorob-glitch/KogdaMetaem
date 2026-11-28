@@ -107,6 +107,45 @@
   </main>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  
+<div class="modal hidden" id="tournament-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="count-pill">ДЕМО-ТУРНИР</span>
+      <button class="close-button" id="close-modal" aria-label="Закрыть окно">✕</button>
+    </div>
+
+    <p class="event-date" id="modal-date">ДАТА УТОЧНЯЕТСЯ</p>
+    <h2 id="modal-title">Название турнира</h2>
+    <p class="muted" id="modal-location">Место проведения уточняется</p>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span>Дисциплина</span>
+        <strong>Спортивное метание ножа</strong>
+      </div>
+      <div class="detail-item">
+        <span>Формат</span>
+        <strong>Уточняется организатором</strong>
+      </div>
+      <div class="detail-item">
+        <span>Вступительный взнос</span>
+        <strong>Пока не установлен</strong>
+      </div>
+      <div class="detail-item">
+        <span>Регистрация</span>
+        <strong>Ещё не подключена</strong>
+      </div>
+    </div>
+
+    <p class="notice" id="modal-description">
+      Демонстрационная карточка. Дата, место и условия не подтверждены организатором.
+    </p>
+
+    <button class="primary-button full-button" id="apply-button">Подать заявку</button>
+    <p class="modal-footnote">Заявка не отправляется. Это предварительная версия интерфейса.</p>
+  </div>
+</div>
   <script src="app.js"></script>
 </body>
 </html>
